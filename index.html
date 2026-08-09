@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Do you love me? 💗</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:linear-gradient(180deg,#fff9fc,#fff);
+  display:flex;align-items:center;justify-content:center;
+  color:#111;
+}
+.page{width:100%;height:100%;position:relative;display:flex;align-items:center;justify-content:center;text-align:center}
+.card{width:min(92vw,520px);padding:28px 18px;position:relative}
+.scene{
+  width:min(82vw,330px);height:min(55vw,230px);margin:0 auto 22px;
+  display:flex;align-items:center;justify-content:center;position:relative;
+}
+.bear{font-size:clamp(100px,28vw,155px);filter:drop-shadow(0 7px 5px rgba(0,0,0,.12));animation:bounce 2.2s ease-in-out infinite}
+.heart{position:absolute;font-size:38px;top:7px;right:18%;animation:heartBeat 1.3s infinite}
+.sparkle{position:absolute;font-size:24px;animation:twinkle 1.8s infinite alternate}
+.s1{left:8%;top:18%}.s2{right:8%;bottom:12%}.s3{left:22%;bottom:5%}
+h1{font-size:clamp(38px,10vw,65px);margin:5px 0 28px;font-weight:800;letter-spacing:-2px}
+.buttons{height:90px;position:relative;width:100%;display:flex;align-items:center;justify-content:center;gap:18px}
+button{
+  border:0;border-radius:999px;padding:15px 28px;font-size:19px;font-weight:700;
+  cursor:pointer;box-shadow:0 8px 20px rgba(240,45,125,.2);
+  transition:transform .2s;
+}
+#yes{background:#ff3d91;color:white;z-index:2}
+#no{background:#f3f3f3;color:#444;position:relative}
+.result{display:none;position:absolute;inset:0;background:linear-gradient(180deg,#fff2f8,#fff);z-index:10;align-items:center;justify-content:center;flex-direction:column;padding:30px}
+.result.show{display:flex;animation:fadeIn .7s ease}
+.result .big{font-size:100px;animation:pop .8s ease}
+.result h2{font-family:Georgia,serif;font-size:clamp(45px,13vw,75px);margin:10px 0;color:#ff2f82}
+.result p{font-family:Georgia,serif;font-size:22px;color:#555}
+.confetti{position:fixed;top:-30px;font-size:24px;z-index:20;animation:fall 3s linear forwards;pointer-events:none}
+#counter{font-size:12px;color:#aaa;margin-top:8px;min-height:18px}
+@keyframes bounce{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+@keyframes heartBeat{0%,100%{transform:scale(1)}25%{transform:scale(1.25)}45%{transform:scale(1)}}
+@keyframes twinkle{from{transform:scale(.7) rotate(0);opacity:.4}to{transform:scale(1.25) rotate(20deg);opacity:1}}
+@keyframes fadeIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+@keyframes pop{0%{transform:scale(.2)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+</style>
+</head>
+<body>
+<div class="page">
+  <main class="card">
+    <div class="scene">
+      <div class="sparkle s1">✨</div>
+      <div class="sparkle s2">✨</div>
+      <div class="sparkle s3">💗</div>
+      <div class="bear">🧸</div>
+      <div class="heart">❤️</div>
+    </div>
+
+    <h1>Do you love me, Lalas? 💕</h1>
+
+    <div class="buttons" id="buttons">
+      <button id="yes">Yes 💗</button>
+      <button id="no">No 🙈</button>
+    </div>
+    <div id="counter"></div>
+  </main>
+
+  <section class="result" id="result">
+    <div class="big">🥰❤️</div>
+    <h2>Hehe, I knew it! 💕</h2>
+    <p>I knew your heart would choose me. 😌</p>
+    <p><b>I love you, Lalas. ❤️</b></p>
+  </section>
+</div>
+
+<script>
+const no=document.getElementById("no");
+const yes=document.getElementById("yes");
+const buttons=document.getElementById("buttons");
+const result=document.getElementById("result");
+const counter=document.getElementById("counter");
+let tries=0;
+
+function moveNo(){
+  tries++;
+  const area=buttons.getBoundingClientRect();
+  const maxX=Math.max(90,(window.innerWidth-area.width)/2-10);
+  const maxY=150;
+  const x=(Math.random()*2-1)*maxX;
+  const y=(Math.random()*2-1)*maxY;
+
+  no.style.position="fixed";
+  no.style.left=Math.max(10,Math.min(window.innerWidth-no.offsetWidth-10,window.innerWidth/2+x-no.offsetWidth/2))+"px";
+  no.style.top=Math.max(10,Math.min(window.innerHeight-no.offsetHeight-10,window.innerHeight/2+y-no.offsetHeight/2))+"px";
+  counter.textContent=tries<4 ? "Are you sure? 👀" : tries<8 ? "Nice try 😂💕" : "You can't escape me! 😌❤️";
+}
+
+no.addEventListener("mouseenter",moveNo);
+no.addEventListener("touchstart",function(e){e.preventDefault();moveNo()});
+no.addEventListener("click",moveNo);
+
+yes.addEventListener("click",()=>{
+  result.classList.add("show");
+  no.style.display="none";
+  yes.style.display="none";
+  for(let i=0;i<45;i++){
+    const e=document.createElement("div");
+    e.className="confetti";
+    e.textContent=["❤️","💕","💗","💖","✨","🌸"][i%6];
+    e.style.left=Math.random()*100+"vw";
+    e.style.animationDelay=Math.random()*1.2+"s";
+    e.style.animationDuration=(2.2+Math.random()*1.8)+"s";
+    document.body.appendChild(e);
+    setTimeout(()=>e.remove(),4500);
+  }
+});
+</script>
+</body>
+</html>
